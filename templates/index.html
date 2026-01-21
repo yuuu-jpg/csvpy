@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV自動集計ツール</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CSV自動集計ツール</h1>
+            <p class="subtitle">複数のCSVファイルを一括アップロードして自動集計</p>
+        </header>
+
+        <main>
+            <!-- アップロードエリア -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h2>CSVファイルをドラッグ&ドロップ</h2>
+                    <p>または</p>
+                    <label for="fileInput" class="btn btn-primary">ファイルを選択</label>
+                    <input type="file" id="fileInput" multiple accept=".csv" style="display: none;">
+                    <p class="file-info">複数のCSVファイルを選択できます（最大16MB）</p>
+                </div>
+
+                <!-- 選択されたファイル一覧 -->
+                <div id="selectedFiles" class="selected-files" style="display: none;">
+                    <h3>選択されたファイル:</h3>
+                    <ul id="fileList"></ul>
+                    <button id="clearFiles" class="btn btn-secondary">クリア</button>
+                </div>
+
+                <!-- 出力形式選択 -->
+                <div class="format-selection">
+                    <label>出力形式:</label>
+                    <label class="radio-label">
+                        <input type="radio" name="format" value="excel" checked> Excel (.xlsx)
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="format" value="csv"> CSV
+                    </label>
+                </div>
+
+                <!-- 処理開始ボタン -->
+                <button id="processBtn" class="btn btn-success" style="display: none;">集計処理を開始</button>
+            </section>
+
+            <!-- 処理状況表示 -->
+            <section id="processingSection" class="processing-section" style="display: none;">
+                <div class="processing-spinner"></div>
+                <h3>処理中...</h3>
+                <p>CSVファイルを集計しています。しばらくお待ちください。</p>
+            </section>
+
+            <!-- 結果表示 -->
+            <section id="resultSection" class="result-section" style="display: none;">
+                <div class="success-icon">✅</div>
+                <h2>集計完了！</h2>
+                <div id="resultSummary" class="result-summary"></div>
+                <button id="downloadBtn" class="btn btn-primary">結果をダウンロード</button>
+                <button id="newProcessBtn" class="btn btn-secondary">新しい集計を開始</button>
+            </section>
+
+            <!-- エラー表示 -->
+            <section id="errorSection" class="error-section" style="display: none;">
+                <div class="error-icon">❌</div>
+                <h2>エラーが発生しました</h2>
+                <p id="errorMessage" class="error-message"></p>
+                <button id="retryBtn" class="btn btn-secondary">再試行</button>
+            </section>
+
+            <!-- 出力ファイル一覧 -->
+            <section class="files-section">
+                <h3>📂 出力ファイル一覧</h3>
+                <button id="refreshFiles" class="btn btn-secondary btn-small">🔄 更新</button>
+                <div id="filesList" class="files-list">
+                    <p class="loading">読み込み中...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>CSV自動集計ツール v1.0 | 2026</p>
+            <p class="features">作業時間90%削減 | ヒューマンエラー防止 | 簡単操作</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
